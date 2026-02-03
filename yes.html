@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <title>You Said YES 💖</title>
+  <style>
+    body {
+      background-color: #FFB6C1; /* Light pink */
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: bold;
+      color: #FFFFFF;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      animation: pop 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .meme {
+      font-size: 26px;
+      margin-top: 20px;
+    }
+
+    /* Floating emojis */
+    .emoji {
+      position: fixed;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Meme / Image */
+    .center-img {
+      margin-top: 30px;
+      max-width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>💘 Rishuuu 💘</h1>
+
+  <div class="meme">
+    😌❤️ <b>Na Valentine aypoyav</b> ❤️😌<br><br>
+    Do you believe me?<br>
+    I’m promising you…<br>
+    This is the <b>best decision</b> 💍
+  </div>
+
+  <!-- Add your meme/picture here -->
+  <img src="happy_dancing_man.png" class="center-img" alt="Happy Dancing Meme">
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="love.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const emojis = ["💖","😍","💞","😘","💗","❤️","🤟","🐻","💋"];
+    function createEmoji() {
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.fontSize = (20 + Math.random() * 30) + "px";
+      emoji.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+      document.body.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 12000);
+    }
+
+    setInterval(createEmoji, 400);
+  </script>
+
+</body>
+</html>

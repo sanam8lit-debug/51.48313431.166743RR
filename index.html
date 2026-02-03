@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <title>For Rishuuu 💖</title>
+
+  <!-- Google Cursive Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #FF69B4; /* Dark pink solid color */
+      font-family: 'Pacifico', cursive;
+      text-align: center;
+      padding-top: 100px;
+      overflow: hidden;
+      color: #FFFFFF; /* Bright white text */
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: bold;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+      color: #FFFFFF;
+    }
+
+    #msg {
+      font-size: 26px;
+      min-height: 60px;
+      margin-top: 20px;
+      transition: 0.3s;
+      color: #FFFFFF; /* Bright white message */
+    }
+
+    button {
+      padding: 14px 36px;
+      font-size: 22px;
+      border-radius: 40px;
+      border: none;
+      margin: 25px;
+      cursor: pointer;
+      font-family: 'Pacifico', cursive;
+      transition: 0.3s;
+      color: #FFFFFF; /* Buttons text white */
+    }
+
+    #yes {
+      background: #FF1493; /* Dark pink button */
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    #no {
+      background: #FFD700; /* Gold for contrast */
+      position: absolute;
+    }
+
+    /* Floating emojis */
+    .emoji {
+      position: fixed;
+      bottom: -50px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body onclick="playMusic()">
+
+  <h1>Rishuuu 💕<br>Will you be my Valentine? 💖</h1>
+
+  <div id="msg">👆 Touch cheyyu… magic start avtundhi 🌌</div>
+
+  <button id="yes" onclick="goYes()">YES ❤️</button>
+  <button id="no" onmouseover="noEscape()">NO 😒</button>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let musicPlayed = false;
+    let i = 0;
+    let noClicks = 0; // Count NO clicks
+
+    const teluguMsgs = [
+      "😌 Rishuuu… NO ane option universe lo ledu",
+      "😏 Ayyo NO ah? Destiny navvutundhi",
+      "💫 Idi already fix ayipoyindhi",
+      "❤️ Heart ki telusu… mind ki inka ardham kaaledu",
+      "🌌 Universe already decide chesesindhi",
+      "😉 Try chesina waste… YES matrame work avtundhi"
+    ];
+
+    const colors = ["#FFFFFF","#FFFAFA","#F0F8FF","#FFFFFF","#F8F8FF","#FFFFFF"]; // Bright whites for messages
+    const noMsgPositions = []; // Track previous positions
+
+    function playMusic() {
+      if (!musicPlayed) {
+        document.getElementById("bgMusic").play();
+        musicPlayed = true;
+      }
+    }
+
+    function noEscape() {
+      const noBtn = document.getElementById("no");
+      const msg = document.getElementById("msg");
+
+      noClicks++;
+      // Pick message
+      msg.innerHTML = teluguMsgs[i % teluguMsgs.length];
+      // Change message color
+      msg.style.color = colors[i % colors.length];
+      i++;
+
+      // Change NO button position (random)
+      let x = Math.random() * (window.innerWidth - 140);
+      let y = Math.random() * (window.innerHeight - 140);
+
+      for (let pos of noMsgPositions) {
+        if (Math.abs(pos.x - x) < 80 && Math.abs(pos.y - y) < 80) {
+          x = Math.random() * (window.innerWidth - 140);
+          y = Math.random() * (window.innerHeight - 140);
+        }
+      }
+      noMsgPositions.push({x, y});
+      if (noMsgPositions.length > 5) noMsgPositions.shift();
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // After 6 NO tries, remove the button
+      if(noClicks >= 6) {
+        noBtn.style.display = "none";
+        msg.innerHTML = "😉 Destiny matrame YES ki ready 😍";
+        msg.style.color = "#FFFFFF"; // Bright white
+      }
+    }
+
+    function goYes() {
+      window.location.href = "yes.html";
+    }
+
+    /* Floating emojis: hearts and love-faces */
+    const emojis = ["💖","😍","💞","😘","💗","❤️"];
+    function createEmoji() {
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.animationDuration = (6 + Math.random() * 6) + "s";
+      emoji.style.fontSize = (18 + Math.random() * 25) + "px";
+
+      // Darker red for emojis
+      emoji.style.color = "#8B0000";
+
+      document.body.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, 12000);
+    }
+
+    setInterval(createEmoji, 400);
+  </script>
+
+</body>
+</html>
